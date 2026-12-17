@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B3A1E">
+<title>Umar Bun Khattab College, Saki</title>
+<meta name="description" content="Umar Bun Khattab College, Saki: school website, online admission form and portal for students, parents, teachers and the bursary.">
+<style>
+:root{--bg:#faf6ef;--sf:#fff;--ink:#2a1d12;--mu:#6b5a49;--br:#5b3a1e;--bi:#fff;--go:#e8a900;--ln:#e2d6c3;--so:#f1e8da;--bad:#b3261e;--ok:#2e8b3d;color-scheme:light dark;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#17110b;--sf:#211812;--ink:#f4ebdd;--mu:#b9a58f;--br:#d9a441;--bi:#1a1008;--ln:#3a2c20;--so:#2b2018;--bad:#ff8a80}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(2rem,6vw,3.1rem)}h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.info{background:var(--br);color:var(--bi);font-size:.9rem;padding:.4rem 1rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.info a{font-weight:700}
+header{position:sticky;top:0;z-index:20;background:var(--sf);border-bottom:1px solid var(--ln)}
+.bar,main,.w{max-width:1100px;margin:auto}
+.bar{padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;display:flex;gap:.6rem;align-items:center;margin-right:auto}
+.brand small{display:block;font-weight:400;color:var(--mu);font-size:.8rem}
+.crest{width:38px;height:38px;border-radius:50% 50% 8px 8px;background:var(--br);color:var(--bi);display:grid;place-items:center;font-weight:700;flex:none}
+nav.m{display:flex;gap:.1rem;flex-wrap:wrap}nav.m a{padding:.4rem .7rem;border-radius:8px;text-decoration:none;font-weight:600;color:var(--mu)}
+nav.m a[aria-current=page]{background:var(--so);color:var(--ink)}
+button,.btn{font:600 1rem system-ui,sans-serif;background:var(--br);color:var(--bi);border:0;border-radius:10px;padding:.65rem 1.1rem;cursor:pointer;text-decoration:none;display:inline-block;margin-top:.7rem}
+.go{background:var(--go)!important;color:#2a1d12!important}.sec{background:var(--so)!important;color:var(--ink)!important}
+main{padding:1.5rem 1rem 3rem}.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;padding:1rem 0 2rem}
+.hero p{font-size:1.15rem;color:var(--mu)}
+.art{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,var(--br),#8a5a2b 60%,var(--go));display:grid;place-items:center;color:#fff;text-align:center;padding:1rem;font-weight:700}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin:1rem 0}
+.mu{color:var(--mu);font-size:.95rem}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:.6rem .75rem}
+.err{color:var(--bad);font-weight:600;min-height:1.4em}.ok{color:var(--ok);font-weight:600}
+footer{border-top:1px solid var(--ln);padding:1.5rem 1rem;text-align:center;color:var(--mu)}
+.lbox{max-width:440px;margin:1rem auto}
+/* portal */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--sf);border-right:1px solid var(--ln);padding:1rem .8rem;display:flex;flex-direction:column;gap:.2rem}
+.side .crest{width:70px;height:70px;font-size:1.6rem;margin:0 auto .5rem}
+.side b{text-align:center;display:block}.side .mu{text-align:center}
+.side button{margin:0;text-align:left;background:transparent;color:var(--br);padding:.65rem .8rem;font-weight:500}
+.side button[aria-current=true]{background:var(--so);font-weight:700}
+.top{background:var(--go);color:#2a1d12;padding:.8rem 1.2rem;display:flex;align-items:center;gap:.6rem}
+.top h2{margin:0 auto 0 0}.top button{margin:0;background:rgba(255,255,255,.6);color:#2a1d12;padding:.45rem .9rem}
+.pm{padding:1.2rem;max-width:960px}.pm>*+*{margin-top:.9rem}
+.stat b{display:block;font-size:1.8rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:440px}
+th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--ln)}th{background:var(--so)}
+td input,td select{width:auto;max-width:110px;padding:.3rem .45rem}
+.sk{height:90px;border-radius:14px;background:linear-gradient(90deg,var(--so),var(--ln),var(--so));background-size:200% 100%;animation:sh 1s infinite}@keyframes sh{to{background-position:-200% 0}}
+.bd{background:var(--ok);color:#fff;border-radius:20px;padding:.1rem .7rem;font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:10px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}#toast.show{opacity:1}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;align-items:center}.side .crest,.side b,.side .mu{display:none}.side button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div id="site">
+<div class="info"><span data-c="address"></span><span>Tel: <b data-c="phone"></b> · <b data-c="email"></b></span></div>
+<header><div class="bar"><a class="brand" href="#home"><span class="crest">U</span><span>Umar Bun Khattab College<small data-c="motto"></small></span></a>
+<nav class="m" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#news">News &amp; Events</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a></nav>
+<a class="btn go" href="#portal" style="margin:0">Portal sign in</a></div></header>
+<main>
+<section class="view" id="v-home">
+<div class="hero"><div><h1>Knowledge, character and service, one student at a time.</h1><p>Everything the school does now runs on one portal for students, parents and staff: results, attendance and fees.</p><a class="btn go" href="#admissions">Apply online</a> <a class="btn" href="#portal">Sign in to the portal</a></div><div class="art">Add a school photo</div></div>
+<div class="grid"><div class="card"><h3>Teaching that reaches every child</h3><p class="mu">Describe your teaching approach here.</p></div><div class="card"><h3>Character before certificates</h3><p class="mu">Describe how conduct is taught and graded.</p></div><div class="card"><h3>A record parents can trust</h3><p class="mu">Each family sees only its own children.</p></div></div>
+<h2>News &amp; events</h2><div class="grid" id="newsHome"></div>
+</section>
+<section class="view" id="v-about"><h1>About the college</h1><p data-c="about"></p></section>
+<section class="view" id="v-news"><h1>News &amp; events</h1><div class="grid" id="newsAll"></div></section>
+<section class="view" id="v-admissions"><h1>Admissions</h1><p>Fill the form and you will get a reference number at once. The admissions office will contact you about the entrance examination.</p>
+<form class="card" id="af" style="max-width:560px"><label>Child’s full name</label><input name="child_name" required maxlength="119"><label>Date of birth</label><input name="dob" type="date" required><label>Class applying for</label><select name="class_applied"><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SSS 1</option><option>SSS 2</option><option>SSS 3</option></select>
+<label>Parent or guardian name</label><input name="parent_name" required maxlength="119"><label>Phone number</label><input name="phone" type="tel" required maxlength="29"><label>Email (optional)</label><input name="email" type="email" maxlength="119"><button class="go">Submit application</button><p class="err" id="ae" role="alert"></p></form></section>
+<section class="view" id="v-contact"><h1>Contact us</h1><div class="grid"><div class="card"><h3>Address</h3><p data-c="address"></p></div><div class="card"><h3>Phone</h3><p data-c="phone"></p></div><div class="card"><h3>Email</h3><p data-c="email"></p></div></div></section>
+<section class="view" id="v-login"><div class="card lbox"><h1 style="font-size:1.8rem">Portal sign in</h1><form id="lf"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="go">Sign in</button> <button type="button" class="sec" id="fp">Forgot password?</button><p class="err" id="le" role="alert"></p></form><p class="mu">Accounts are created by the school office. There is no public sign-up.</p></div></section>
+</main>
+<footer>© 2026 Umar Bun Khattab College, <span data-c="town"></span>. Student data is protected by access rules in the database.</footer>
+</div>
+
+<div id="portal" hidden><div class="shell"><nav class="side" id="side" aria-label="Portal"></nav>
+<div><div class="top"><h2 id="ttl"></h2><span id="who"></span><button id="so" type="button">Sign out</button></div><div class="pm" id="pm"></div></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+/* ===== EDIT THIS BLOCK ===== */
+var C={url:"PASTE_SUPABASE_URL",key:"PASTE_SUPABASE_ANON_KEY",town:"Saki, Oyo State, Nigeria",motto:"",phone:"",email:"",address:"",about:""};
+/* =========================== */
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var TBA="To be added by the school",tt;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3200)}
+document.querySelectorAll("[data-c]").forEach(function(e){e.textContent=C[e.dataset.c]||(e.dataset.c==="motto"?"":TBA)});
+var sb=null;if(/^https:\/\//.test(C.url)){try{sb=supabase.createClient(C.url,C.key)}catch(e){}}
+var me=null,sec="",kid=null,kids=[],ST={};
+var views=["home","about","news","admissions","contact","login"];
+async function get(t,f){var r=await f(sb.from(t));if(r.error){toast(r.error.message);return[]}return r.data||[]}
+function opts(a,v,l){return a.map(function(x){return'<option value="'+esc(v(x))+'">'+esc(l(x))+'</option>'}).join("")}
+function gr(t){return t>=70?["A","Excellent"]:t>=60?["B","Very good"]:t>=50?["C","Good"]:t>=45?["D","Fair"]:["F","Needs work"]}
+function naira(k){return"₦"+(k/100).toLocaleString("en-NG")}
+var TERMS=["1st Term","2nd Term","3rd Term"],CLS=["JSS 1","JSS 2","JSS 3","SSS 1","SSS 2","SSS 3"];
+function sel(n,a){return'<select name="'+n+'">'+a.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select>"}
+function ncard(n){return'<div class="card"><p class="mu" style="margin:0">'+new Date(n.created_at).toLocaleDateString("en-GB")+'</p><h3>'+esc(n.title)+'</h3><p style="margin:0">'+esc(n.body)+"</p></div>"}
+async function loadNews(){if(!sb)return;var d=await get("announcements",function(t){return t.select("*").order("created_at",{ascending:false}).limit(20)});var e='<p class="mu">No news yet.</p>';$("newsAll").innerHTML=d.map(ncard).join("")||e;$("newsHome").innerHTML=d.slice(0,3).map(ncard).join("")||e}
+function route(){var h=(location.hash||"#home").slice(1);
+if(h==="portal"){if(!me){enter();return}$("site").hidden=true;$("portal").hidden=false;return}
+if(views.indexOf(h)<0)h="home";$("portal").hidden=true;$("site").hidden=false;
+views.forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});
+document.querySelectorAll("nav.m a").forEach(function(a){a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+if(h==="home"||h==="news")loadNews();scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+/* ---- public forms ---- */
+$("af").onsubmit=async function(e){e.preventDefault();if(!sb){$("ae").textContent="The database is not connected yet.";return}
+var d=Object.fromEntries(new FormData(e.target));if(!d.email)delete d.email;d.ref="APP-2026-"+Math.floor(1000+Math.random()*9000);
+var r=await sb.from("applications").insert(d);if(r.error){$("ae").textContent="Could not submit. Please check the form and try again.";return}
+$("af").innerHTML='<h2>Application received</h2><p>Your reference number is <b>'+d.ref+'</b>. Keep it safe. The school will contact you.</p>'};
+$("lf").onsubmit=async function(e){e.preventDefault();if(!sb){$("le").textContent="The portal is not connected to its database yet.";return}
+var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+if(r.error){$("le").textContent="Wrong email or password.";return}$("le").textContent="";$("pw").value="";location.hash="#portal"};
+$("fp").onclick=function(){toast("Please ask the school office to reset your password.")};
+$("so").onclick=async function(){if(sb)await sb.auth.signOut();me=null;kid=null;location.hash="#home"};
+/* ---- portal ---- */
+var M={student:["Dashboard","Results","Attendance","Fees"],parent:["Dashboard","Results","Attendance","Fees"],teacher:["Scores","Attendance"],bursar:["Invoices"],admin:["Users","Setup","Publish","News","Applications"],pending:[]};
+async function enter(){if(!sb){location.hash="#login";return}
+var s=(await sb.auth.getSession()).data.session;if(!s){location.hash="#login";return}
+var r=await sb.from("profiles").select("*").eq("id",s.user.id).maybeSingle();me=r.data;
+if(!me){toast("Your account has no profile. Contact the school office.");return}
+$("site").hidden=true;$("portal").hidden=false;sec=(M[me.role]||[])[0]||"";draw()}
+function draw(){$("who").textContent=me.full_name+" · "+me.role;
+$("side").innerHTML='<span class="crest">U</span><b>UMAR BUN KHATTAB COLLEGE</b><span class="mu">'+esc(me.role)+'</span>'+(M[me.role]||[]).map(function(s){return'<button type="button" data-s="'+s+'"'+(s===sec?' aria-current="true"':"")+">"+s+"</button>"}).join("");show()}
+async function show(){$("ttl").textContent=sec||"Welcome";$("pm").innerHTML='<div class="sk"></div>';
+var f={student:fam,parent:fam,teacher:tea,bursar:bur,admin:adm}[me.role];
+try{$("pm").innerHTML=f?await f(sec):'<div class="card"><h2>Account not set up yet</h2><p>Your account has not been set up by the school yet. Please contact the school office.</p></div>'}catch(e){$("pm").innerHTML='<div class="card err">Something went wrong. Check your connection and try again.</div>'}}
+async function fam(s){
+kids=await get("students",function(t){return t.select("*").order("full_name")});
+if(!kids.length)return'<div class="card"><h2>No student linked yet</h2><p>The school office has not linked a student to your account. Please contact the admin.</p></div>';
+if(!kids.some(function(k){return k.id===kid}))kid=kids[0].id;
+var k=kids.filter(function(x){return x.id===kid})[0];
+var h=kids.length>1?'<div><label>Child</label><select id="kid">'+kids.map(function(x){return'<option value="'+x.id+'"'+(x.id===kid?" selected":"")+">"+esc(x.full_name)+"</option>"}).join("")+"</select></div>":"";
+h+='<div class="card"><h2>'+esc(k.full_name)+'</h2><p class="mu" style="margin:0">'+esc(k.class_name)+" · "+esc(k.admission_no)+(k.department?" · "+esc(k.department):"")+"</p></div>";
+if(s==="Dashboard"){var a=await get("attendance",function(t){return t.select("status").eq("student_id",kid)}),i=await get("invoices",function(t){return t.select("*").eq("student_id",kid)});
+var p=a.length?Math.round(a.filter(function(x){return x.status!=="absent"}).length/a.length*100)+"%":"No data",b=i.reduce(function(n,x){return n+x.amount_kobo-x.paid_kobo},0);
+return h+'<div class="grid"><div class="card stat"><span class="mu">Attendance</span><b>'+p+'</b></div><div class="card stat"><span class="mu">Fees balance</span><b>'+naira(b)+"</b></div></div>"}
+if(s==="Results"){var sc=await get("scores",function(t){return t.select("*").eq("student_id",kid).order("session").order("term").order("subject")});
+if(!sc.length)return h+'<div class="card"><p>No published results yet. They appear here when the school publishes them.</p></div>';
+var g={};sc.forEach(function(x){(g[x.session+" · "+x.term]=g[x.session+" · "+x.term]||[]).push(x)});
+return h+Object.keys(g).map(function(key){var t=0;var rows=g[key].map(function(x){var n=(x.ca||0)+(x.exam||0),q=gr(n);t+=n;return"<tr><td>"+esc(x.subject)+"</td><td>"+(x.ca||0)+"</td><td>"+(x.exam||0)+"</td><td><b>"+n+"</b></td><td>"+q[0]+"</td><td>"+q[1]+"</td></tr>"}).join("");
+return'<div class="card scroll"><h3>'+esc(key)+'</h3><table><tr><th>Subject</th><th>CA (40)</th><th>Exam (60)</th><th>Total</th><th>Grade</th><th>Remark</th></tr>'+rows+"</table><p style=\"margin-top:.8rem\"><b>Total:</b> "+t+" &nbsp; <b>Average:</b> "+Math.round(t/g[key].length)+"%</p></div>"}).join("")}
+if(s==="Attendance"){var at=await get("attendance",function(t){return t.select("*").eq("student_id",kid).order("day",{ascending:false}).limit(40)});
+return h+'<div class="card scroll"><table><tr><th>Date</th><th>Status</th></tr>'+(at.map(function(x){return"<tr><td>"+new Date(x.day).toLocaleDateString("en-GB")+"</td><td>"+x.status+"</td></tr>"}).join("")||'<tr><td colspan="2">No attendance recorded yet.</td></tr>')+"</table></div>"}
+var iv=await get("invoices",function(t){return t.select("*").eq("student_id",kid)});
+return h+'<div class="card scroll"><h3>Fees</h3><table><tr><th>Item</th><th>Amount</th><th>Paid</th><th>Balance</th></tr>'+(iv.map(function(x){return"<tr><td>"+esc(x.description)+" <span class=\"mu\">"+esc(x.term)+", "+esc(x.session)+"</span></td><td>"+naira(x.amount_kobo)+"</td><td>"+naira(x.paid_kobo)+"</td><td>"+naira(x.amount_kobo-x.paid_kobo)+"</td></tr>"}).join("")||'<tr><td colspan="4">No invoices yet.</td></tr>')+'</table><p class="mu" style="margin-top:.8rem">Pay at the school bursary or by bank transfer. Online payment is not switched on yet.</p></div>'}
+async function tea(s){var cl=await get("teacher_classes",function(t){return t.select("class_name")});
+if(!cl.length)return'<div class="card"><p>No class has been assigned to you yet. Please contact the admin.</p></div>';
+var f='<form class="card" data-f="load'+s+'"><label>Class</label><select name="cls">'+opts(cl,function(x){return x.class_name},function(x){return x.class_name})+"</select>";
+if(s==="Scores")f+='<label>Subject</label><input name="subject" required placeholder="e.g. Mathematics"><label>Term</label>'+sel("term",TERMS)+'<label>Session</label><input name="session" value="2026/2027" required>';
+else f+='<label>Date</label><input name="day" type="date" required value="'+new Date().toISOString().slice(0,10)+'">';
+return f+'<button>Load class list</button></form><div id="tb">'+(ST.tb&&ST.s===s?ST.tb:"")+"</div>"}
+async function bur(){var iv=await get("invoices",function(t){return t.select("*, students(full_name,class_name)").order("term")}),st=await get("students",function(t){return t.select("id,full_name,class_name").order("full_name")});
+return'<form class="card" data-f="addInv"><h3>New invoice</h3><label>Student</label><select name="student_id">'+opts(st,function(x){return x.id},function(x){return x.full_name+" ("+x.class_name+")"})+'</select><label>Description</label><input name="description" required placeholder="Tuition"><label>Term</label>'+sel("term",TERMS)+'<label>Session</label><input name="session" value="2026/2027" required><label>Amount (naira)</label><input name="amount" type="number" min="0" required><button>Create invoice</button></form><div class="card scroll"><h3>Invoices</h3><table><tr><th>Student</th><th>Item</th><th>Amount</th><th>Paid</th><th>Record payment</th></tr>'+iv.map(function(x){return"<tr><td>"+esc(x.students?x.students.full_name:"")+"</td><td>"+esc(x.description)+"</td><td>"+naira(x.amount_kobo)+"</td><td>"+naira(x.paid_kobo)+'</td><td><input type="number" min="0" id="p'+x.id+'" placeholder="₦"> <button style="margin:0;padding:.3rem .7rem" data-pay="'+x.id+'" data-paid="'+x.paid_kobo+'">Add</button></td></tr>'}).join("")+"</table></div>"}
+async function adm(s){
+if(s==="Users"){var u=await get("profiles",function(t){return t.select("*").order("created_at",{ascending:false})});
+return'<div class="card scroll"><h3>Users</h3><p class="mu">New accounts start as “pending” and see nothing until you give them a role.</p><table><tr><th>Name / email</th><th>Role</th><th></th></tr>'+u.map(function(x){return"<tr><td>"+esc(x.full_name)+'<br><span class="mu">'+esc(x.email)+'</span></td><td><select id="r'+x.id+'">'+["pending","student","parent","teacher","bursar","admin"].map(function(r){return"<option"+(r===x.role?" selected":"")+">"+r+"</option>"}).join("")+'</select></td><td><button style="margin:0;padding:.3rem .7rem" data-role="'+x.id+'">Save</button></td></tr>'}).join("")+"</table></div>"}
+if(s==="Setup"){var pr=await get("profiles",function(t){return t.select("id,full_name,email,role")}),st=await get("students",function(t){return t.select("id,full_name,class_name").order("full_name")});
+var P=function(r){return pr.filter(function(x){return x.role===r})},pl=function(x){return x.full_name+" ("+x.email+")"};
+return'<form class="card" data-f="addStudent"><h3>Add a student</h3><label>Full name</label><input name="full_name" required><label>Admission number</label><input name="admission_no" required><label>Class</label>'+sel("class_name",CLS)+'<label>Department (optional)</label><input name="department"><label>Student login account (optional)</label><select name="profile_id"><option value="">None yet</option>'+opts(P("student"),function(x){return x.id},pl)+'</select><button>Add student</button></form>'
++'<form class="card" data-f="linkParent"><h3>Link a parent to a student</h3><label>Parent</label><select name="parent_id">'+opts(P("parent"),function(x){return x.id},pl)+'</select><label>Student</label><select name="student_id">'+opts(st,function(x){return x.id},function(x){return x.full_name+" ("+x.class_name+")"})+'</select><button>Link</button></form>'
++'<form class="card" data-f="assignClass"><h3>Assign a class to a teacher</h3><label>Teacher</label><select name="teacher_id">'+opts(P("teacher"),function(x){return x.id},pl)+'</select><label>Class</label>'+sel("class_name",CLS)+'<button>Assign</button></form>'}
+if(s==="Publish")return'<form class="card" data-f="publish"><h3>Publish or hide results</h3><p class="mu">Students and parents see results only after you publish them.</p><label>Class</label>'+sel("cls",CLS)+"<label>Term</label>"+sel("term",TERMS)+'<label>Session</label><input name="session" value="2026/2027" required><label>Action</label><select name="on"><option value="1">Publish</option><option value="0">Hide again</option></select><button>Apply</button></form>';
+if(s==="News"){var n=await get("announcements",function(t){return t.select("*").order("created_at",{ascending:false})});
+return'<form class="card" data-f="news"><h3>Post news</h3><label>Title</label><input name="title" required maxlength="199"><label>Details</label><textarea name="body" rows="4" required></textarea><button>Post</button></form>'+n.map(function(x){return ncard(x).replace("</div>",'<button class="sec" style="margin-top:.5rem" data-del="'+x.id+'">Delete</button></div>')}).join("")}
+var ap=await get("applications",function(t){return t.select("*").order("created_at",{ascending:false})});
+return'<div class="card scroll"><h3>Applications</h3><table><tr><th>Ref</th><th>Child</th><th>Class</th><th>Parent</th><th>Phone</th></tr>'+(ap.map(function(x){return"<tr><td>"+esc(x.ref)+"</td><td>"+esc(x.child_name)+"</td><td>"+esc(x.class_applied)+"</td><td>"+esc(x.parent_name)+"</td><td>"+esc(x.phone)+"</td></tr>"}).join("")||'<tr><td colspan="5">None yet.</td></tr>')+"</table></div>"}
+/* ---- actions ---- */
+async function done(r,m){if(r.error){toast(r.error.message);return false}toast(m);return true}
+var F={
+async loadScores(d){var st=await get("students",function(t){return t.select("id,full_name").eq("class_name",d.cls).order("full_name")});
+var ex=st.length?await get("scores",function(t){return t.select("*").in("student_id",st.map(function(x){return x.id})).eq("subject",d.subject).eq("term",d.term).eq("session",d.session)}):[];
+ST={s:"Scores",meta:d};ST.tb='<form class="card scroll" data-f="saveScores"><h3>'+esc(d.cls+" · "+d.subject+" · "+d.term)+'</h3><table><tr><th>Student</th><th>CA (40)</th><th>Exam (60)</th></tr>'+st.map(function(x){var e=ex.filter(function(y){return y.student_id===x.id})[0]||{};return"<tr><td>"+esc(x.full_name)+'</td><td><input type="number" min="0" max="40" name="ca_'+x.id+'" value="'+(e.ca==null?"":e.ca)+'"'+(e.published?" disabled":"")+'></td><td><input type="number" min="0" max="60" name="ex_'+x.id+'" value="'+(e.exam==null?"":e.exam)+'"'+(e.published?" disabled":"")+"></td></tr>"}).join("")+'</table><p class="mu">Published rows are locked.</p><button>Save scores</button></form>';show()},
+async saveScores(d){var m=ST.meta,rows=[];Object.keys(d).forEach(function(k){if(k.slice(0,3)==="ca_"){var id=k.slice(3);if(d[k]!==""||d["ex_"+id]!=="")rows.push({student_id:id,subject:m.subject,term:m.term,session:m.session,ca:d[k]===""?null:+d[k],exam:d["ex_"+id]===""?null:+d["ex_"+id],published:false})}});
+if(!rows.length){toast("Nothing to save");return}await done(await sb.from("scores").upsert(rows,{onConflict:"student_id,subject,term,session"}),"Scores saved")},
+async loadAttendance(d){var st=await get("students",function(t){return t.select("id,full_name").eq("class_name",d.cls).order("full_name")});
+var ex=st.length?await get("attendance",function(t){return t.select("*").in("student_id",st.map(function(x){return x.id})).eq("day",d.day)}):[];
+ST={s:"Attendance",meta:d};ST.tb='<form class="card scroll" data-f="saveAttendance"><h3>'+esc(d.cls)+" · "+d.day+"</h3><table><tr><th>Student</th><th>Status</th></tr>"+st.map(function(x){var e=(ex.filter(function(y){return y.student_id===x.id})[0]||{}).status||"present";return"<tr><td>"+esc(x.full_name)+'</td><td><select name="a_'+x.id+'">'+["present","absent","late"].map(function(o){return"<option"+(o===e?" selected":"")+">"+o+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</table><button>Save attendance</button></form>";show()},
+async saveAttendance(d){var rows=Object.keys(d).map(function(k){return{student_id:k.slice(2),day:ST.meta.day,status:d[k]}});await done(await sb.from("attendance").upsert(rows,{onConflict:"student_id,day"}),"Attendance saved")},
+async addInv(d){var r=await sb.from("invoices").insert({student_id:d.student_id,description:d.description,term:d.term,session:d.session,amount_kobo:Math.round(+d.amount*100)});if(await done(r,"Invoice created"))show()},
+async addStudent(d){if(!d.profile_id)delete d.profile_id;if(await done(await sb.from("students").insert(d),"Student added"))show()},
+async linkParent(d){if(await done(await sb.from("guardians").insert(d),"Parent linked"))show()},
+async assignClass(d){if(await done(await sb.from("teacher_classes").insert(d),"Class assigned"))show()},
+async publish(d){var st=await get("students",function(t){return t.select("id").eq("class_name",d.cls)});if(!st.length){toast("No students in that class");return}
+await done(await sb.from("scores").update({published:d.on==="1"}).in("student_id",st.map(function(x){return x.id})).eq("term",d.term).eq("session",d.session),d.on==="1"?"Results published":"Results hidden")},
+async news(d){if(await done(await sb.from("announcements").insert(d),"News posted"))show()}};
+$("pm").addEventListener("submit",async function(e){var n=e.target.dataset.f;if(!n)return;e.preventDefault();try{await F[n](Object.fromEntries(new FormData(e.target)))}catch(x){toast("Something went wrong. Try again.")}});
+$("pm").addEventListener("change",function(e){if(e.target.id==="kid"){kid=e.target.value;show()}});
+$("pm").addEventListener("click",async function(e){var d=e.target.dataset;
+if(d.role){await done(await sb.from("profiles").update({role:$("r"+d.role).value}).eq("id",d.role),"Role saved")}
+if(d.pay){var v=Math.round(+$("p"+d.pay).value*100);if(!v)return;if(await done(await sb.from("invoices").update({paid_kobo:+d.paid+v}).eq("id",d.pay),"Payment recorded"))show()}
+if(d.del&&await done(await sb.from("announcements").delete().eq("id",d.del),"Deleted"))show()});
+$("side").addEventListener("click",function(e){var s=e.target.dataset.s;if(s){sec=s;ST={};draw()}});
+if(sb)sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"){me=null}});
+})();
+</script>
+</body>
+</html>
